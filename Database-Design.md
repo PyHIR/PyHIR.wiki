@@ -1,0 +1,61 @@
+As mentioned on the main page of the project, this project will initially only support PostgreSQL due to its JSONB data type for storing resources. Effort will be made in the future to update the project to support additional database types.
+
+`resource`
+* id (VARCHAR)
+* resource (JSONB)
+
+`sp_number`
+* resource_type (VARCHAR)
+* resource_id (VARCHAR) (FK to resource.id)
+* sp_name (VARCHAR)
+* sp_value (NUMERIC)
+
+`sp_date`
+* resource_type (VARCHAR)
+* resource_id (VARCHAR) (FK to resource.id)
+* sp_name (VARCHAR)
+* sp_value (TIMESTAMP)
+
+`sp_string`
+* resource_type (VARCHAR)
+* resource_id (VARCHAR) (FK to resource.id)
+* sp_name (VARCHAR)
+* sp_value (VARCHAR)
+
+`sp_token`
+* resource_type (VARCHAR)
+* resource_id (VARCHAR) (FK to resource.id)
+* sp_name (VARCHAR)
+* sp_value_uri (VARCHAR)
+* sp_value_code (VARCHAR)
+
+`sp_reference`
+* resource_type (VARCHAR)
+* resource_id (VARCHAR) (FK to resource.id)
+* sp_name (VARCHAR)
+* sp_value_resource_type (VARCHAR)
+* sp_value_resource_id (VARCHAR)
+
+`sp_composite`
+* I don't think this would be needed, since it would be a resource-by-resource handling and not stored data
+
+`sp_quantity`
+* resource_type (VARCHAR)
+* resource_id (VARCHAR) (FK to resource.id)
+* sp_name (VARCHAR)
+* sp_value_number
+* sp_value_unit_system (VARCHAR)
+* sp_value_unit_code (VARCHAR)
+
+`sp_uri`
+* resource_type (VARCHAR)
+* resource_id (FK to resource.id)
+* sp_name (VARCHAR)
+* sp_value (VARCHAR)
+
+`sp_special`
+* tbd, need to look at the following to determine what would be needed to store them
+    * [_filter](https://www.hl7.org/fhir/search_filter.html) (all resources)
+    * section-text on [Composition](https://www.hl7.org/fhir/composition.html#search)
+    * contains on [Location](https://www.hl7.org/fhir/location.html#search)
+    * near on [Location](https://www.hl7.org/fhir/location.html#search)
