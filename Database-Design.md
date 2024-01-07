@@ -2,6 +2,15 @@ As mentioned on the main page of the project, this project will initially only s
 
 `resource`
 * id (VARCHAR)
+* resource_type (VARCHAR)
+* version (INTEGER)
+* last_updated (TIMESTAMP)
+* resource (JSONB)
+
+`resource_history`
+* id (VARCHAR)
+* version (INTEGER)
+* last_updated (TIMESTAMP)
 * resource (JSONB)
 
 `sp_number`
